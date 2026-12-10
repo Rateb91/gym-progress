@@ -17,3 +17,4 @@ return <div className={'layout theme-'+theme}><aside><div className="brand"><div
 </main></div>}
 function Stat({title,val,unit}){return <article className="stat"><small>{title}</small><b>{val}</b><span>{unit}</span></article>}function Empty({children}){return <div className="empty"><TrendingUp/><p>{children}</p></div>}function SessionList({items}){return <div>{items.map(s=><div className="session"key={s.id}><b>{new Date(s.session_date+'T12:00:00').toLocaleDateString('de-DE')}</b><span>{(s.session_exercises||[]).map(e=>e.exercise_name).join(' · ')}</span><small>{(s.session_exercises||[]).reduce((n,e)=>n+(e.exercise_sets||[]).length,0)} Sets</small></div>)}{!items.length&&<Empty>Noch keine Trainingseinheiten.</Empty>}</div>}
 createRoot(document.getElementById('root')).render(<App/>);
+// Weekly progress analysis release refresh
